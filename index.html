@@ -4,326 +4,199 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>فايبر 5G | باقة الإنترنت المنزلي المفتوح 199 ريال - الرياض</title>
-  <meta name="description" content="اشترك الآن في باقة إنترنت 5G المنزلي المفتوح بـ 199 ريال شهرياً بدون استخدام عادل مع أنتينا خارجية وراوتر داخلي وتركيب وصيانة مجانية في الرياض." />
 
-  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17608324927"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-17608324927');
-
-    function trackConversion(type) {
-      gtag('event', 'conversion', {
-        'send_to': 'AW-17608324927',
-        'event_category': 'Lead',
-        'event_label': type
-      });
+    function trackConv(label){
+      try { gtag('event', 'conversion', { send_to: 'AW-17608324927', event_label: label }); } catch(e){}
     }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
-    :root {
-      --brand: #00b14f;
-      --brand-dark: #00823a;
-      --brand-light: #e6f9ee;
-      --lime: #a6e22e;
-      --navy: #071912;
-      --surface: #ffffff;
-      --bg: #f6f9f8;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --shadow: 0 20px 40px -15px rgba(7, 25, 18, 0.1);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+    body { background: #f4f7f5; color: #0f172a; line-height: 1.7; padding-bottom: 70px; }
+    header { background: #071912; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand { font-weight: bold; font-size: 18px; color: #a6e22e; }
+    .tabs button { padding: 8px 14px; border-radius: 20px; border: 1px solid #2dd4bf; background: transparent; color: #fff; cursor: pointer; font-weight: bold; }
+    .tabs button.active { background: #00b14f; border-color: #00b14f; }
+    .wrap { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+    .hero { background: linear-gradient(135deg, #071912, #0d4a2e); color: #fff; border-radius: 18px; padding: 28px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 20px; align-items: center; margin-bottom: 20px; }
+    @media(max-width:768px){ .hero { grid-template-columns: 1fr; } }
+    .hero h1 { font-size: 26px; margin-bottom: 10px; }
+    .hero h1 span { color: #a6e22e; }
+    .price-box { background: #fff; color: #0f172a; border-radius: 16px; padding: 20px; text-align: center; border: 2px solid #00b14f; }
+    .price-num { font-size: 40px; font-weight: bold; color: #00823a; }
+    .card { background: #fff; border: 1px solid #dce5e0; border-radius: 16px; padding: 22px; margin-bottom: 18px; }
+    .card h2 { font-size: 20px; margin-bottom: 10px; color: #071912; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+    label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 5px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
+    .refund { background: #ecfdf5; border-right: 4px solid #00b14f; padding: 14px; border-radius: 10px; margin: 14px 0; font-size: 14px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn-green, .btn-dark, .btn-blue { padding: 12px 18px; border-radius: 12px; border: none; color: #fff; font-weight: bold; font-size: 15px; cursor: pointer; text-decoration: none; text-align: center; flex: 1; min-width: 180px; }
+    .btn-green { background: #00b14f; }
+    .btn-dark { background: #071912; }
+    .btn-blue { background: #0284c7; }
+    .hidden { display: none; }
+    .sticky { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #ddd; padding: 8px 12px; display: flex; gap: 8px; z-index: 99; }
+  </style>
+</head>
+<body>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'IBM Plex Sans Arabic', sans-serif;
-    }
+<header>
+  <div class="brand">فايبر 5G — الرياض</div>
+  <div class="tabs">
+    <button id="tCust" class="active" onclick="showTab('cust')">باقة 199 ريال للعملاء</button>
+    <button id="tB2B" onclick="showTab('b2b')">عروض مسؤولي المبيعات</button>
+  </div>
+</header>
 
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding-bottom: 80px;
-    }
+<div id="custView" class="wrap">
+  <div class="hero">
+    <div>
+      <h1>نت 5G مفتوح <span>بدون استخدام عادل</span> مع أنتينا خارجية</h1>
+      <p>أنتينا خارجية لتقوية الإشارة + راوتر داخلي + تركيب وصيانة مجانية في الرياض.</p>
+    </div>
+    <div class="price-box">
+      <div>السعر الثابت</div>
+      <div class="price-num">199 ر.س</div>
+      <div>شهرياً لا يتغير</div>
+    </div>
+  </div>
 
-    /* Modern Glass Navbar */
-    header {
-      background: rgba(7, 25, 18, 0.96);
-      backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
+  <div class="card">
+    <h2>1. فحص التغطية وإرسال الموقع عبر واتساب</h2>
+    <div class="actions" style="margin-top:0;margin-bottom:10px;">
+      <button type="button" class="btn-blue" onclick="getLoc()">تحديد موقعي الحالي (GPS)</button>
+    </div>
+    <span id="locStatus" style="font-size:13px;color:#00823a;font-weight:bold;"></span>
+    <div class="grid">
+      <div>
+        <label>رابط الموقع على الخريطة</label>
+        <input type="text" id="gpsLink" placeholder="اضغط تحديد الموقع أو الصق رابط الخريطة" />
+      </div>
+      <div>
+        <label>الحي في الرياض</label>
+        <input type="text" id="district" placeholder="مثال: العريجاء، لبن، النرجس..." />
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-green" onclick="sendCheck()">إرسال الموقع على واتساب لفحص التغطية</button>
+    </div>
+  </div>
 
-    .nav-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+  <div class="card">
+    <h2>2. حجز موعد التركيب</h2>
+    <div class="grid">
+      <div>
+        <label>نوع العقار</label>
+        <select id="prop">
+          <option value="شقة / دور">شقة / دور</option>
+          <option value="فيلا">فيلا</option>
+          <option value="استراحة">استراحة</option>
+          <option value="مكتب / محل">مكتب / محل</option>
+        </select>
+      </div>
+      <div>
+        <label>الوقت المناسب</label>
+        <select id="timeSlot">
+          <option value="اليوم (أقرب موعد)">اليوم (أقرب موعد)</option>
+          <option value="صباحي">صباحي</option>
+          <option value="مسائي">مسائي</option>
+        </select>
+      </div>
+    </div>
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #fff;
-      font-weight: 700;
-      font-size: 1.25rem;
-    }
+    <div class="refund">
+      <strong>تأكيد الحجز:</strong> رسوم الحجز والباقة <strong>199 ريال</strong> لتثبيت موعد الفني وتخصيص الراوتر والأنتينا — <strong>دفعة تُسترد حال الإلغاء</strong> أو عدم توفر تغطية.
+    </div>
 
-    .logo-icon {
-      width: 36px;
-      height: 36px;
-      background: linear-gradient(135deg, var(--brand), var(--lime));
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 1rem;
-    }
+    <div class="actions">
+      <button type="button" class="btn-green" onclick="sendBook()">تأكيد الحجز عبر واتساب</button>
+      <a href="tel:0530395663" class="btn-dark" onclick="trackConv('call')">اتصال: 0530395663</a>
+    </div>
+  </div>
+</div>
 
-    .nav-pills {
-      display: flex;
-      background: rgba(255,255,255,0.08);
-      padding: 4px;
-      border-radius: 999px;
-      gap: 4px;
-    }
+<div id="b2bView" class="wrap hidden">
+  <div class="card">
+    <h2>عروض التعاون لمسؤولي المبيعات والشركات</h2>
+    <p>نوفر لكم عملاء فايبر و5G مفلترين ومزودين باللوكيشن والحي في الرياض بنظام العمولة على التركيبات المنجزة.</p>
+    <div class="grid">
+      <div>
+        <label>الاسم أو اسم الشركة</label>
+        <input type="text" id="pName" placeholder="اكتب الاسم أو الشركة" />
+      </div>
+      <div>
+        <label>نوع الباقات المتوفرة</label>
+        <select id="pType">
+          <option value="فايبر + 5G">فايبر + 5G</option>
+          <option value="راوتر 5G بأنتينا">راوتر 5G بأنتينا</option>
+          <option value="فايبر منزلي">فايبر منزلي</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-green" onclick="sendPartner()">تواصل عبر واتساب للاتفاق</button>
+      <a href="tel:0530395663" class="btn-dark" onclick="trackConv('call_b2b')">اتصال: 0530395663</a>
+    </div>
+  </div>
+</div>
 
-    .pill-btn {
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
+<div class="sticky">
+  <button type="button" class="btn-green" style="padding:10px;font-size:14px;" onclick="sendCheck()">واتساب فوري</button>
+  <a href="tel:0530395663" class="btn-dark" style="padding:10px;font-size:14px;" onclick="trackConv('call_sticky')">اتصال: 0530395663</a>
+</div>
 
-    .pill-btn.active {
-      background: var(--brand);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(0, 177, 79, 0.4);
-    }
-
-    /* Hero Section - Split Telecom Style */
-    .hero-section {
-      background: radial-gradient(circle at top left, #0f3d28 0%, #071912 75%);
-      color: #fff;
-      padding: 48px 20px 64px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
-    }
-
-    .tag-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(166, 226, 46, 0.16);
-      color: var(--lime);
-      border: 1px solid rgba(166, 226, 46, 0.35);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .hero-title {
-      font-size: clamp(1.85rem, 3.5vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 14px;
-    }
-
-    .hero-title span {
-      color: var(--lime);
-    }
-
-    .hero-desc {
-      color: #cbd5e1;
-      font-size: 1.05rem;
-      margin-bottom: 24px;
-      max-width: 560px;
-    }
-
-    .hero-badges {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .h-badge {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      padding: 12px 14px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    /* Plan Price Card in Hero */
-    .plan-card {
-      background: #ffffff;
-      color: var(--text);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
-      border: 2px solid var(--brand);
-      position: relative;
-    }
-
-    .plan-ribbon {
-      position: absolute;
-      top: -14px;
-      left: 24px;
-      background: var(--brand);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 999px;
-    }
-
-    .plan-header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
-      margin-bottom: 16px;
-    }
-
-    .plan-price {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      margin: 6px 0;
-    }
-
-    .plan-price strong {
-      font-size: 3.1rem;
-      font-weight: 800;
-      color: var(--brand-dark);
-      line-height: 1;
-    }
-
-    .plan-list {
-      list-style: none;
-      margin-bottom: 20px;
-    }
-
-    .plan-list li {
-      padding: 7px 0;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 500;
-      font-size: 0.95rem;
-    }
-
-    .check-circle {
-      width: 22px;
-      height: 22px;
-      background: var(--brand-light);
-      color: var(--brand-dark);
-      border-radius: 50%;
-      display: inline-grid;
-      place-items: center;
-      font-size: 0.8rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    /* Main Container */
-    .main-wrap {
-      max-width: 1140px;
-      margin: -30px auto 0;
-      padding: 0 20px;
-      position: relative;
-      z-index: 10;
-    }
-
-    /* Interactive Step Wizard */
-    .wizard-box {
-      background: var(--surface);
-      border-radius: 24px;
-      padding: 30px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      margin-bottom: 28px;
-    }
-
-    .step-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-
-    @media (max-width: 640px) {
-      .step-tabs { grid-template-columns: 1fr; }
-    }
-
-    .step-tab {
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      text-align: right;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .step-tab.active {
-      background: var(--brand-light);
-      border-color: var(--brand);
-    }
-
-    .step-num {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--brand-dark);
-      display: block;
-    }
-
-    .step-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat
+<script>
+  var WA_PHONE = "966530395663";
+  function showTab(tab){
+    document.getElementById("custView").classList.toggle("hidden", tab !== "cust");
+    document.getElementById("b2bView").classList.toggle("hidden", tab !== "b2b");
+    document.getElementById("tCust").classList.toggle("active", tab === "cust");
+    document.getElementById("tB2B").classList.toggle("active", tab === "b2b");
+  }
+  function getLoc(){
+    var st = document.getElementById("locStatus");
+    if(!navigator.geolocation){ st.textContent = "اكتب اسم الحي أو الصق رابط الخريطة يدوياً."; return; }
+    st.textContent = "جاري تحديد الموقع...";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      document.getElementById("gpsLink").value = "https://maps.google.com/?q=" + pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6);
+      st.textContent = "تم تحديد الموقع بنجاح.";
+    }, function(){
+      st.textContent = "تعذر تحديد الموقع تلقائياً، اكتب اسم الحي أو الصق الرابط.";
+    });
+  }
+  function openWA(msg){
+    window.open("https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+  function sendCheck(){
+    trackConv("wa_check");
+    var link = document.getElementById("gpsLink").value.trim();
+    var dist = document.getElementById("district").value.trim();
+    var msg = "السلام عليكم، أرغب بفحص تغطية باقة 5G (199 ريال):\n" + (dist ? "الحي: " + dist + "\n" : "") + (link ? "الموقع: " + link + "\n" : "") + "هل التغطية متوفرة؟";
+    openWA(msg);
+  }
+  function sendBook(){
+    trackConv("wa_book");
+    var link = document.getElementById("gpsLink").value.trim();
+    var dist = document.getElementById("district").value.trim() || "غير محدد";
+    var prop = document.getElementById("prop").value;
+    var slot = document.getElementById("timeSlot").value;
+    var msg = "السلام عليكم، أرغب بحجز باقة 5G بـ 199 ريال (دفعة تُسترد حال الإلغاء).\nالحي: " + dist + (link ? "\nالموقع: " + link : "") + "\nالعقار: " + prop + "\nالموعد: " + slot;
+    openWA(msg);
+  }
+  function sendPartner(){
+    trackConv("wa_b2b");
+    var name = document.getElementById("pName").value.trim() || "مسؤول مبيعات";
+    var type = document.getElementById("pType").value;
+    var msg = "السلام عليكم، معك " + name + "، نرغب بالتعاون لتوريد عملاء (" + type + ") بنظام العمولة في الرياض.";
+    openWA(msg);
+  }
+</script>
+</body>
+</html>
