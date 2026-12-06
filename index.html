@@ -171,9 +171,6 @@
         .salam-curve {
             background: linear-gradient(135deg, #22C55E 0%, #10B981 100%);
         }
-        .progress-transition {
-            transition: width 0.1s linear;
-        }
         .btn-shine {
             position: relative;
             overflow: hidden;
@@ -250,7 +247,6 @@
 
                 <!-- روابط التنقل السريع -->
                 <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-700">
-                    <a href="#video-ad" class="hover:text-salamGreen transition-colors">فيديو العرض (10 ثواني)</a>
                     <a href="#coverage-wizard" class="hover:text-salamGreen transition-colors">افحص التغطية واحجز</a>
                     <a href="#savings-calc" class="hover:text-salamGreen transition-colors">احسب توفيرك</a>
                     <a href="#seo-guide" class="hover:text-salamGreen transition-colors">تفاصيل الباقة</a>
@@ -419,129 +415,6 @@
                             <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20HomeFi%20100%20%D8%A8%D9%80%20199%20%D8%B1%D9%8A%D8%A7%D9%84%20%D9%88%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D9%81%D9%8A%20%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D9%8A%D9%88%D9%85%20(%D8%AF%D9%81%D8%B9%D8%A9%20%D8%AA%D9%8F%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%AD%D8%A7%D9%84%20%D8%A7%D9%84%D8%A5%D9%84%D8%BA%D8%A7%D8%A1)" target="_blank" rel="noopener" onclick="gtag_report_conversion('Card_WA')" class="mt-5 w-full btn-shine flex items-center justify-center gap-2 py-4 rounded-2xl bg-emeraldDeep hover:bg-emerald-900 text-white font-black text-base sm:text-lg shadow-lg transition-all">
                                 <span>اطلب الباقة الآن عبر واتساب</span>
                                 <i class="fa-solid fa-arrow-left"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم عرض الفيديو الإعلاني التفاعلي (10 ثواني - 9:16) -->
-        <section id="video-ad" class="py-14 sm:py-20 bg-white border-b border-slate-100">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    
-                    <!-- إطار الفيديو الرأسي التفاعلي (9:16) -->
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="w-full max-w-[330px] bg-slate-950 rounded-[2.2rem] p-3 shadow-2xl border-4 border-slate-800 relative">
-                            <div id="ad-stage" class="relative w-full aspect-[9/16] rounded-[1.6rem] overflow-hidden hero-gradient flex flex-col justify-between p-5 text-white select-none">
-                                
-                                <video id="custom-video-player" class="hidden absolute inset-0 w-full h-full object-cover z-20" playsinline loop></video>
-
-                                <!-- شريط التقدم العلوي (10 ثواني) -->
-                                <div class="relative z-30 space-y-2">
-                                    <div class="w-full h-1.5 bg-white/25 rounded-full overflow-hidden">
-                                        <div id="ad-progress-bar" class="h-full bg-salamBright w-0 progress-transition"></div>
-                                    </div>
-                                    <div class="flex items-center justify-between text-xs font-bold">
-                                        <span class="bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center gap-1.5">
-                                            <span class="w-2 h-2 rounded-full bg-salamBright animate-pulse"></span>
-                                            إعلان فايبر (10 ثواني)
-                                        </span>
-                                        <span id="ad-timer" class="bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-full font-mono">00:00 / 00:10</span>
-                                    </div>
-                                </div>
-
-                                <!-- المحتوى المرئي الديناميكي -->
-                                <div id="ad-visual-scene" class="relative z-10 my-auto flex flex-col items-center text-center space-y-4">
-                                    <div class="relative flex items-center justify-center">
-                                        <div class="absolute w-36 h-36 rounded-full border-2 border-salamBright/40 animate-wave"></div>
-                                        <div class="w-28 h-28 rounded-3xl bg-white/10 backdrop-blur-md border border-white/25 flex flex-col items-center justify-center shadow-2xl">
-                                            <i id="ad-scene-icon" class="fa-solid fa-tag text-4xl text-salamBright mb-1"></i>
-                                            <span class="text-xs font-black tracking-wider">SALAM 5G</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="bg-black/45 backdrop-blur-md border border-white/15 rounded-2xl p-4 w-full shadow-xl">
-                                        <div id="ad-headline" class="text-2xl font-black text-salamBright leading-snug">
-                                            199 ريال فقط!
-                                        </div>
-                                        <div id="ad-subline" class="text-sm font-bold text-white mt-1">
-                                            أرخص باقة 5G في السعودية
-                                        </div>
-                                    </div>
-
-                                    <div class="bg-emerald-950/80 border border-emerald-500/30 rounded-xl px-3 py-2 text-[11px] text-emerald-200 font-semibold leading-relaxed">
-                                        <i class="fa-solid fa-volume-high text-salamBright ml-1"></i>
-                                        <span id="ad-voiceover-text">"بـ 199 ريال بس! أرخص باقة 5G في السعودية وبدون استخدام عادل، لمواطن أو مقيم والتركيب في نفس اليوم!"</span>
-                                    </div>
-                                </div>
-
-                                <!-- أزرار التحكم أسفل الفيديو -->
-                                <div class="relative z-30 flex items-center justify-between gap-2 pt-2">
-                                    <button id="btn-play-ad" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-salamBright text-emeraldDark font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg hover:bg-emerald-400 transition-colors">
-                                        <i id="play-icon" class="fa-solid fa-play"></i>
-                                        <span id="play-label">تشغيل الإعلان</span>
-                                    </button>
-                                    <label for="upload-video-input" title="ارفع ملف الفيديو MP4 الخاص بك هنا" class="cursor-pointer py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-1 border border-white/20 transition-colors">
-                                        <i class="fa-solid fa-upload"></i>
-                                        <span>ارفع فيديو</span>
-                                    </label>
-                                    <input id="upload-video-input" type="file" accept="video/mp4,video/webm" class="hidden">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- شرح العرض بجانب الفيديو ودعوة قوية لاتخاذ إجراء -->
-                    <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
-                        <span class="inline-block bg-emerald-100 text-emeraldDeep font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full">
-                            شاهد العرض في 10 ثواني فقط
-                        </span>
-                        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 leading-tight">
-                            ليش تنتظر شهور لتأسيس الفايبر وأنت تقدر تركب <span class="text-salamGreen">5G اليوم بـ 199 ريال</span>؟
-                        </h2>
-                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-                            صممنا لك الحل الأسرع والأوفر في المملكة. مع باقة <strong>سلام 5G HomeFi 100</strong> من <strong>فايبر</strong>، ما تحتاج حفر ولا تمديد أسلاك خارجية؛ يستلم المندوب طلبك ويوصلك الراوتر في <strong>نفس اليوم</strong> سواء كنت <strong>مواطن أو مقيم</strong>.
-                        </p>
-
-                        <!-- خطوات الإعلان التفاعلية -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-right">
-                            <button type="button" onclick="jumpToSecond(0)" class="p-4 rounded-2xl bg-slate-50 hover:bg-salamMint border border-slate-200 hover:border-salamGreen transition-all text-right group">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-black text-salamGreen">00:00 - 00:03</span>
-                                    <i class="fa-solid fa-circle-play text-slate-400 group-hover:text-salamGreen"></i>
-                                </div>
-                                <div class="font-extrabold text-slate-900">199 ريال فقط شامل الضريبة</div>
-                                <p class="text-xs text-slate-500 mt-0.5">أرخص باقة 5G منزلية في السعودية بسعر ثابت وواضح.</p>
-                            </button>
-
-                            <button type="button" onclick="jumpToSecond(3.5)" class="p-4 rounded-2xl bg-slate-50 hover:bg-salamMint border border-slate-200 hover:border-salamGreen transition-all text-right group">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-black text-salamGreen">00:03 - 00:06</span>
-                                    <i class="fa-solid fa-circle-play text-slate-400 group-hover:text-salamGreen"></i>
-                                </div>
-                                <div class="font-extrabold text-slate-900">بدون استخدام عادل نهائياً</div>
-                                <p class="text-xs text-slate-500 mt-0.5">تصفح، بث 4K، وألعاب أونلاين بسرعة ثابتة طوال الشهر.</p>
-                            </button>
-
-                            <button type="button" onclick="jumpToSecond(6.5)" class="p-4 rounded-2xl bg-slate-50 hover:bg-salamMint border border-slate-200 hover:border-salamGreen transition-all text-right group">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-black text-salamGreen">00:06 - 00:08</span>
-                                    <i class="fa-solid fa-circle-play text-slate-400 group-hover:text-salamGreen"></i>
-                                </div>
-                                <div class="font-extrabold text-slate-900">لمواطن أو مقيم — تركيب نفس اليوم</div>
-                                <p class="text-xs text-slate-500 mt-0.5">تفعيل فوري بالهوية الوطنية أو الإقامة مع راوتر 5G.</p>
-                            </button>
-
-                            <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%20199%20%D8%B1%D9%8A%D8%A7%D9%84%20%D9%88%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AD%D9%8A%D9%86" target="_blank" rel="noopener" onclick="gtag_report_conversion('Video_CTA_WA')" class="p-4 rounded-2xl hero-gradient text-white hover:opacity-95 transition-all text-right flex flex-col justify-between shadow-lg">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-xs font-black text-salamBright">00:08 - 00:10</span>
-                                    <i class="fa-brands fa-whatsapp text-xl text-salamBright"></i>
-                                </div>
-                                <div class="font-black text-lg">تواصل معنا الحين!</div>
-                                <p class="text-xs text-emerald-100 mt-0.5">اضغط هنا لفتح محادثة واتساب مباشرة.</p>
                             </a>
                         </div>
                     </div>
@@ -1176,137 +1049,7 @@
             }, 350);
         });
 
-        // 3. محاكي الفيديو الإعلاني التفاعلي (10 ثواني باللهجة السعودية)
-        const adDuration = 10.0;
-        let currentAdTime = 0.0;
-        let adInterval = null;
-        let isPlaying = false;
-
-        const progressBar = document.getElementById('ad-progress-bar');
-        const timerDisplay = document.getElementById('ad-timer');
-        const headlineEl = document.getElementById('ad-headline');
-        const sublineEl = document.getElementById('ad-subline');
-        const sceneIconEl = document.getElementById('ad-scene-icon');
-        const voiceoverEl = document.getElementById('ad-voiceover-text');
-        const btnPlayAd = document.getElementById('btn-play-ad');
-        const playIcon = document.getElementById('play-icon');
-        const playLabel = document.getElementById('play-label');
-        const customVideoPlayer = document.getElementById('custom-video-player');
-        const uploadVideoInput = document.getElementById('upload-video-input');
-
-        const adScenes = [
-            {
-                start: 0,
-                end: 3.5,
-                icon: 'fa-solid fa-tag',
-                headline: '199 ريال فقط!',
-                subline: 'أرخص باقة 5G في السعودية شامل الضريبة',
-                voice: '"بـ 199 ريال بس! أرخص باقة 5G في السعودية..."'
-            },
-            {
-                start: 3.5,
-                end: 6.5,
-                icon: 'fa-solid fa-infinity',
-                headline: 'بدون استخدام عادل!',
-                subline: 'إنترنت لا محدود بسرعة تصل إلى 100 ميجا',
-                voice: '"...وبدون استخدام عادل نهائياً..."'
-            },
-            {
-                start: 6.5,
-                end: 8.5,
-                icon: 'fa-solid fa-bolt',
-                headline: 'لمواطن أو مقيم',
-                subline: 'التركيب والتفعيل في نفس اليوم + راوتر 5G',
-                voice: '"...لمواطن أو مقيم والتركيب في نفس اليوم!"'
-            },
-            {
-                start: 8.5,
-                end: 10.1,
-                icon: 'fa-brands fa-whatsapp',
-                headline: 'تواصل معنا الحين',
-                subline: 'احجز باقتك الآن وفعّل الخدمة اليوم',
-                voice: '"تواصل معنا الحين!"'
-            }
-        ];
-
-        function renderAdFrame(timeSec) {
-            const pct = Math.min((timeSec / adDuration) * 100, 100);
-            progressBar.style.width = pct + '%';
-            const formattedSec = String(Math.floor(timeSec)).padStart(2, '0');
-            timerDisplay.textContent = `00:${formattedSec} / 00:10`;
-
-            const activeScene = adScenes.find(s => timeSec >= s.start && timeSec < s.end) || adScenes[adScenes.length - 1];
-            headlineEl.textContent = activeScene.headline;
-            sublineEl.textContent = activeScene.subline;
-            sceneIconEl.className = `${activeScene.icon} text-4xl text-salamBright mb-1`;
-            voiceoverEl.textContent = activeScene.voice;
-        }
-
-        function startAdPlayback() {
-            if (!customVideoPlayer.classList.contains('hidden')) {
-                customVideoPlayer.play();
-                isPlaying = true;
-                playIcon.className = 'fa-solid fa-pause';
-                playLabel.textContent = 'إيقاف مؤقت';
-                return;
-            }
-
-            if (currentAdTime >= adDuration) {
-                currentAdTime = 0;
-            }
-            isPlaying = true;
-            playIcon.className = 'fa-solid fa-pause';
-            playLabel.textContent = 'إيقاف مؤقت';
-
-            clearInterval(adInterval);
-            adInterval = setInterval(() => {
-                currentAdTime += 0.1;
-                if (currentAdTime >= adDuration) {
-                    currentAdTime = adDuration;
-                    renderAdFrame(currentAdTime);
-                    stopAdPlayback(true);
-                } else {
-                    renderAdFrame(currentAdTime);
-                }
-            }, 100);
-        }
-
-        function stopAdPlayback(finished = false) {
-            isPlaying = false;
-            clearInterval(adInterval);
-            if (!customVideoPlayer.classList.contains('hidden')) {
-                customVideoPlayer.pause();
-            }
-            playIcon.className = finished ? 'fa-solid fa-rotate-right' : 'fa-solid fa-play';
-            playLabel.textContent = finished ? 'إعادة الإعلان' : 'تشغيل الإعلان';
-        }
-
-        function jumpToSecond(sec) {
-            currentAdTime = sec;
-            renderAdFrame(currentAdTime);
-            startAdPlayback();
-        }
-
-        btnPlayAd.addEventListener('click', () => {
-            if (isPlaying) {
-                stopAdPlayback(false);
-            } else {
-                startAdPlayback();
-            }
-        });
-
-        uploadVideoInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const videoURL = URL.createObjectURL(file);
-                customVideoPlayer.src = videoURL;
-                customVideoPlayer.classList.remove('hidden');
-                stopAdPlayback(false);
-                startAdPlayback();
-            }
-        });
-
-        // 4. أداة فحص التغطية والطلب التفاعلية للعملاء + إرسال الموقع عبر الواتساب
+        // 3. أداة فحص التغطية والطلب التفاعلية للعملاء + إرسال الموقع عبر الواتساب
         function captureCurrentLocation() {
             const statusEl = document.getElementById('location-status-msg');
             const locInput = document.getElementById('location-link-input');
@@ -1412,7 +1155,7 @@
             }, 400);
         });
 
-        // 5. حاسبة التوفير التفاعلية
+        // 4. حاسبة التوفير التفاعلية
         const billSlider = document.getElementById('current-bill-slider');
         const billDisplay = document.getElementById('current-bill-display');
         const monthlySavingEl = document.getElementById('monthly-saving');
@@ -1429,7 +1172,7 @@
             yearlySavingEl.textContent = `${yearlySave.toLocaleString('en-US')} ريال`;
         });
 
-        // 6. تفعيل الأسئلة الشائعة (Accordion)
+        // 5. تفعيل الأسئلة الشائعة (Accordion)
         function toggleFaq(buttonEl) {
             const content = buttonEl.nextElementSibling;
             const icon = buttonEl.querySelector('i');
