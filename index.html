@@ -195,6 +195,39 @@
 </head>
 <body class="pb-20 md:pb-0">
 
+    <!-- نافذة تنبيه الخروج للعميل غير المسجل -->
+    <div id="exit-offer-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-4 border-salamBright text-center space-y-5 relative">
+            <button type="button" onclick="closeExitOfferModal()" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-black flex items-center justify-center absolute top-4 left-4">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-16 h-16 rounded-2xl hero-gradient text-salamBright flex items-center justify-center mx-auto text-3xl shadow-lg">
+                <i class="fa-solid fa-gift"></i>
+            </div>
+
+            <div class="space-y-2">
+                <span class="inline-block bg-amber-100 text-amber-900 text-xs font-black px-3 py-1 rounded-full">تنبيه قبل المغادرة</span>
+                <p class="text-xl sm:text-2xl font-black text-emeraldDeep leading-snug">
+                    عميلنا المميز العرض لفتره محدوده اقتنص العرض الاجهزه مجانا
+                </p>
+                <p class="text-xs sm:text-sm text-slate-600 font-bold">
+                    199 الدفع الاولي تسترد بعد الشهر الثالث • مدة الالتزام 24 شهر • الراوتر والجهاز الخارجي مجاناً.
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D9%82%D8%AA%D9%86%D8%B5%20%D8%B9%D8%B1%D8%B6%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="markCustomerRegistered(); gtag_report_conversion('Exit_Modal_WA')" class="btn-shine w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-base flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>اقتنص العرض الآن عبر واتساب</span>
+                </a>
+                <button type="button" onclick="scrollToFormFromExitModal()" class="w-full py-3 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emeraldDeep font-extrabold text-sm border border-emerald-200">
+                    إكمال تسجيل بياناتي الآن
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- شريط التبديل العلوي البارز بين صفحة العملاء وصفحة شراكات مشرفي المبيعات -->
     <div class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -259,7 +292,7 @@
                         <i class="fa-solid fa-location-dot text-salamGreen"></i>
                         فحص التغطية
                     </a>
-                    <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20HomeFi%20100%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="gtag_report_conversion('Header_WA')" class="btn-shine inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-sm shadow-lg shadow-green-500/25 transition-all">
+                    <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20HomeFi%20100%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="markCustomerRegistered(); gtag_report_conversion('Header_WA')" class="btn-shine inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-sm shadow-lg shadow-green-500/25 transition-all">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
                         <span>اطلب الحين</span>
                     </a>
@@ -317,7 +350,7 @@
 
                         <!-- أزرار اتخاذ الإجراء المباشر -->
                         <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
-                            <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%A7%D9%8A%D8%A8%D8%B1%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20%D8%B9%D9%84%D9%89%20%D8%A3%D9%86%20199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B" target="_blank" rel="noopener" onclick="gtag_report_conversion('Hero_WA')" class="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-lg shadow-2xl shadow-green-950/50 transition-all transform hover:-translate-y-0.5">
+                            <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%A7%D9%8A%D8%A8%D8%B1%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20%D8%B9%D9%84%D9%89%20%D8%A3%D9%86%20199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B" target="_blank" rel="noopener" onclick="markCustomerRegistered(); gtag_report_conversion('Hero_WA')" class="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-lg shadow-2xl shadow-green-950/50 transition-all transform hover:-translate-y-0.5">
                                 <i class="fa-brands fa-whatsapp text-2xl"></i>
                                 <span>تواصل واتساب واحجز الحين</span>
                             </a>
@@ -412,7 +445,7 @@
                             </div>
 
                             <!-- زر الحجز الفوري داخل البطاقة -->
-                            <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20HomeFi%20100%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="gtag_report_conversion('Card_WA')" class="mt-5 w-full btn-shine flex items-center justify-center gap-2 py-4 rounded-2xl bg-emeraldDeep hover:bg-emerald-900 text-white font-black text-base sm:text-lg shadow-lg transition-all">
+                            <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20HomeFi%20100%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="markCustomerRegistered(); gtag_report_conversion('Card_WA')" class="mt-5 w-full btn-shine flex items-center justify-center gap-2 py-4 rounded-2xl bg-emeraldDeep hover:bg-emerald-900 text-white font-black text-base sm:text-lg shadow-lg transition-all">
                                 <span>اطلب الباقة الآن عبر واتساب</span>
                                 <i class="fa-solid fa-arrow-left"></i>
                             </a>
@@ -432,7 +465,7 @@
                         فحص تغطية 5G وحجز الباقة
                     </span>
                     <h2 class="text-3xl sm:text-4xl font-black text-slate-900">تأكد من تغطية حيّك واحجز باقتك في 3 خطوات</h2>
-                    <p class="text-slate-600 max-w-xl mx-auto">أدخل بياناتك وتحقق من رقم الهوية أو الإقامة وأرسل موقعك عبر الواتساب لتأكيد التغطية.</p>
+                    <p class="text-slate-600 max-w-xl mx-auto">أدخل بياناتك وتحقق من رقم الهوية أو الإقامة وحدد موقعك ليتم إرسال كافة البيانات مرة واحدة عبر الواتساب.</p>
                 </div>
 
                 <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-10">
@@ -455,7 +488,7 @@
                         </div>
                     </div>
 
-                    <!-- نموذج الفحص والحجز -->
+                    <!-- نموذج الفحص والحجز (إرسال واحد لكافة البيانات) -->
                     <form id="order-wizard-form" class="space-y-6">
                         <div>
                             <label class="block text-sm font-extrabold text-slate-800 mb-3">1. اختر الفئة (مدة الالتزام 24 شهر — الراوتر والجهاز الخارجي مجاناً): <span class="text-red-500">*</span></label>
@@ -523,12 +556,12 @@
                             </div>
                         </div>
 
-                        <!-- إرسال الموقع / اللوكيشن عبر الواتساب لفحص التغطية -->
+                        <!-- تحديد الموقع / اللوكيشن ليُرسل ضمن رسالة البيانات الكاملة -->
                         <div class="bg-salamMint/80 border border-emerald-200 rounded-2xl p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <label for="location-link-input" class="text-sm font-extrabold text-emeraldDeep flex items-center gap-1.5">
                                     <i class="fa-solid fa-map-location-dot text-salamGreen"></i>
-                                    <span>إرسال موقعك / اللوكيشن عبر الواتساب لفحص التغطية:</span>
+                                    <span>الموقع / اللوكيشن (يُرفق تلقائياً مع كافة بياناتك عند الإرسال):</span>
                                 </label>
                                 <button type="button" onclick="captureCurrentLocation()" class="px-3.5 py-2 rounded-xl bg-emeraldDeep hover:bg-emerald-900 text-white text-xs font-extrabold flex items-center gap-1.5 shadow transition-all">
                                     <i class="fa-solid fa-crosshairs text-salamBright"></i>
@@ -536,13 +569,7 @@
                                 </button>
                             </div>
                             <input id="location-link-input" type="text" placeholder="اضغط (تحديد موقعي الحالي) أو الصق رابط موقعك من خرائط جوجل هنا" oninput="updateWizardProgress()" class="w-full p-3 rounded-xl border-2 border-emerald-200 focus:border-salamGreen focus:outline-none font-bold text-slate-800 bg-white text-sm">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span id="location-status-msg" class="text-xs font-bold text-emerald-800">أرسل موقعك على واتساب للتأكد من وجود تغطية 5G قوية.</span>
-                                <button type="button" onclick="sendLocationCheckWA()" class="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-black flex items-center gap-1.5 shadow transition-all">
-                                    <i class="fa-brands fa-whatsapp text-base"></i>
-                                    <span>إرسال الموقع واتساب لفحص التغطية</span>
-                                </button>
-                            </div>
+                            <span id="location-status-msg" class="block text-xs font-bold text-emerald-800">سيتم إرسال الموقع مع باقي البيانات في رسالة واتساب واحدة عند الضغط على زر الإرسال بالأسفل.</span>
                         </div>
 
                         <!-- بيانات العميل الإلزامية (الاسم + الجوال المرتبط بأبشر) -->
@@ -574,7 +601,7 @@
 
                         <button type="submit" class="w-full btn-shine py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-base sm:text-lg shadow-xl shadow-green-500/25 flex items-center justify-center gap-3 transition-all transform hover:-translate-y-0.5">
                             <i class="fa-brands fa-whatsapp text-2xl"></i>
-                            <span>افحص التغطية واحجز الباقة عبر واتساب</span>
+                            <span>إرسال كافة البيانات وحجز الباقة عبر واتساب</span>
                         </button>
                         <p class="text-center text-xs text-slate-500 font-semibold">
                             199 الدفع الاولي تسترد بعد الشهر الثالث • مدة الالتزام 24 شهر • الراوتر والجهاز الخارجي مجاناً
@@ -625,7 +652,7 @@
                         <div class="text-sm font-bold text-emerald-200">إجمالي ما توفره في السنة الواحدة:</div>
                         <div id="yearly-saving" class="text-4xl sm:text-5xl font-black text-salamBright">1,752 ريال</div>
                         <p class="text-xs text-emerald-100 leading-relaxed">بدون استخدام عادل • 199 الدفع الاولي تسترد بعد الشهر الثالث • مدة الالتزام 24 شهر • الراوتر والجهاز الخارجي مجاناً.</p>
-                        <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D9%88%D9%81%D8%B1%20%D9%88%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="gtag_report_conversion('Calc_WA')" class="w-full py-3.5 px-4 rounded-xl bg-white text-emeraldDeep font-black text-sm hover:bg-emerald-50 transition-all inline-flex items-center justify-center gap-2 shadow-lg">
+                        <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D9%88%D9%81%D8%B1%20%D9%88%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="markCustomerRegistered(); gtag_report_conversion('Calc_WA')" class="w-full py-3.5 px-4 rounded-xl bg-white text-emeraldDeep font-black text-sm hover:bg-emerald-50 transition-all inline-flex items-center justify-center gap-2 shadow-lg">
                             <i class="fa-brands fa-whatsapp text-lg text-[#25D366]"></i>
                             <span>ابدأ التوفير واحجز الحين</span>
                         </a>
@@ -685,9 +712,9 @@
 
                     <div class="hero-gradient rounded-3xl p-6 sm:p-8 text-white text-center space-y-4 shadow-xl">
                         <h3 class="text-2xl sm:text-3xl font-black">جاهز لفحص التغطية والطلب اليوم؟</h3>
-                        <p class="text-emerald-100 max-w-xl mx-auto">أرسل موقعك الآن على الواتساب لنتأكد من تغطية 5G في حيّك. 199 الدفع الاولي تسترد بعد الشهر الثالث • مدة الالتزام 24 شهر • الراوتر والجهاز الخارجي مجاناً.</p>
+                        <p class="text-emerald-100 max-w-xl mx-auto">أدخل بياناتك وموقعك الآن ليتم إرسال كافة البيانات مرة واحدة على الواتساب. 199 الدفع الاولي تسترد بعد الشهر الثالث • مدة الالتزام 24 شهر • الراوتر والجهاز الخارجي مجاناً.</p>
                         <div class="pt-2">
-                            <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%A7%D9%8A%D8%A8%D8%B1%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%81%D8%AD%D8%B5%20%D8%A7%D9%84%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9%20%D9%88%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="gtag_report_conversion('Article_WA')" class="btn-shine inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-lg shadow-lg transition-all">
+                            <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%A7%D9%8A%D8%A8%D8%B1%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%81%D8%AD%D8%B5%20%D8%A7%D9%84%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9%20%D9%88%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="markCustomerRegistered(); gtag_report_conversion('Article_WA')" class="btn-shine inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-lg shadow-lg transition-all">
                                 <i class="fa-brands fa-whatsapp text-2xl"></i>
                                 <span>تواصل معنا الحين: 0530395663</span>
                             </a>
@@ -766,7 +793,7 @@
                     <button type="button" onclick="switchPageView('partners')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-200 font-bold text-sm border border-emerald-700/60 transition-all">
                         بوابة شراكات مشرفي المبيعات
                     </button>
-                    <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%A7%D9%8A%D8%A8%D8%B1%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20199%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="gtag_report_conversion('Footer_WA')" class="px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-sm inline-flex items-center gap-2 shadow-lg transition-all">
+                    <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%A7%D9%8A%D8%A8%D8%B1%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20199%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="markCustomerRegistered(); gtag_report_conversion('Footer_WA')" class="px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-sm inline-flex items-center gap-2 shadow-lg transition-all">
                         <i class="fa-brands fa-whatsapp text-lg"></i>
                         <span>واتساب مباشر: 0530395663</span>
                     </a>
@@ -778,7 +805,7 @@
         </footer>
 
         <!-- زر الواتساب العائم لصفحة العملاء -->
-        <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="gtag_report_conversion('Floating_WA')" aria-label="تواصل واتساب" class="hidden md:flex fixed bottom-6 left-6 z-50 items-center gap-3 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 py-3.5 rounded-full shadow-2xl shadow-green-900/40 font-black text-sm transition-transform hover:scale-105">
+        <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="markCustomerRegistered(); gtag_report_conversion('Floating_WA')" aria-label="تواصل واتساب" class="hidden md:flex fixed bottom-6 left-6 z-50 items-center gap-3 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 py-3.5 rounded-full shadow-2xl shadow-green-900/40 font-black text-sm transition-transform hover:scale-105">
             <span class="relative flex h-3 w-3">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
@@ -789,7 +816,7 @@
 
         <!-- شريط سفلي ثابت للجوال لصفحة العملاء -->
         <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 p-3 shadow-[0_-8px_25px_rgba(0,0,0,0.08)]">
-            <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="gtag_report_conversion('Mobile_Sticky_WA')" class="btn-shine w-full py-3.5 px-4 rounded-2xl bg-[#25D366] text-white font-black text-base flex items-center justify-center gap-2.5 shadow-lg">
+            <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="markCustomerRegistered(); gtag_report_conversion('Mobile_Sticky_WA')" class="btn-shine w-full py-3.5 px-4 rounded-2xl bg-[#25D366] text-white font-black text-base flex items-center justify-center gap-2.5 shadow-lg">
                 <i class="fa-brands fa-whatsapp text-2xl"></i>
                 <span>احجز باقة 5G — تواصل واتساب الحين</span>
             </a>
@@ -964,6 +991,48 @@
 
     <!-- الأكواد التفاعلية JavaScript -->
     <script>
+        let customerHasSubmitted = false;
+        let exitModalShown = false;
+
+        function markCustomerRegistered() {
+            customerHasSubmitted = true;
+            document.getElementById('exit-offer-modal').classList.add('hidden');
+        }
+
+        function triggerExitOfferIfUnregistered() {
+            if (!customerHasSubmitted && !exitModalShown && !viewCustomers.classList.contains('hidden')) {
+                exitModalShown = true;
+                document.getElementById('exit-offer-modal').classList.remove('hidden');
+            }
+        }
+
+        function closeExitOfferModal() {
+            document.getElementById('exit-offer-modal').classList.add('hidden');
+        }
+
+        function scrollToFormFromExitModal() {
+            closeExitOfferModal();
+            const wizard = document.getElementById('coverage-wizard');
+            if (wizard) {
+                wizard.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        document.addEventListener('mouseleave', function(e) {
+            if (e.clientY <= 5) {
+                triggerExitOfferIfUnregistered();
+            }
+        });
+
+        window.addEventListener('beforeunload', function(e) {
+            if (!customerHasSubmitted) {
+                const msg = 'عميلنا المميز العرض لفتره محدوده اقتنص العرض الاجهزه مجانا';
+                e.preventDefault();
+                e.returnValue = msg;
+                return msg;
+            }
+        });
+
         const viewCustomers = document.getElementById('view-customers');
         const viewPartners = document.getElementById('view-partners');
         const tabBtnCustomers = document.getElementById('tab-btn-customers');
@@ -1025,6 +1094,7 @@
 
         document.getElementById('partner-offer-form').addEventListener('submit', function(e) {
             e.preventDefault();
+            markCustomerRegistered();
             gtag_report_conversion('Partner_Form_WA');
             const partnerName = document.getElementById('partner-name').value.trim();
             const partnerPhone = document.getElementById('partner-phone').value.trim();
@@ -1173,7 +1243,7 @@
                     const lat = pos.coords.latitude.toFixed(6);
                     const lng = pos.coords.longitude.toFixed(6);
                     locInput.value = `https://maps.google.com/?q=${lat},${lng}`;
-                    statusEl.textContent = 'تم التقاط موقعك بنجاح! اضغط (إرسال الموقع واتساب لفحص التغطية).';
+                    statusEl.textContent = 'تم التقاط موقعك بنجاح! سيُرسل مع باقي البيانات في رسالة واحدة عند الضغط على زر الإرسال بالأسفل.';
                     updateWizardProgress();
                 },
                 () => {
@@ -1181,34 +1251,6 @@
                 },
                 { enableHighAccuracy: true, timeout: 10000 }
             );
-        }
-
-        function sendLocationCheckWA() {
-            gtag_report_conversion('Location_Check_WA');
-            const city = document.getElementById('city-select').value;
-            const neighborhood = document.getElementById('neighborhood-input').value.trim();
-            const locLink = document.getElementById('location-link-input').value.trim();
-            const name = document.getElementById('customer-name').value.trim();
-            const idNum = document.getElementById('customer-id-number').value.trim();
-            const phone = document.getElementById('customer-phone').value.trim();
-            const customerType = document.querySelector('input[name="customer_type"]:checked').value;
-
-            if (!neighborhood && !locLink) {
-                alert('فضلاً اكتب اسم الحي أو حدد موقعك / الصق رابط الخريطة أولاً.');
-                return;
-            }
-
-            let msg = `السلام عليكم فريق *فايبر*،\nأرغب بفحص تغطية *باقة سلام 5G HomeFi 100* (199 الدفع الاولي تسترد بعد الشهر الثالث • مدة الالتزام 24 شهر • الراوتر والجهاز الخارجي مجاناً):\n\n`;
-            if (name) msg += `• *الاسم:* ${name}\n`;
-            msg += `• *الفئة:* ${customerType}\n`;
-            if (idNum) msg += `• *رقم الهوية / الإقامة:* ${idNum}\n`;
-            if (phone) msg += `• *جوال أبشر:* ${phone}\n`;
-            msg += `• *المنطقة:* ${city}\n`;
-            if (neighborhood) msg += `• *الحي:* ${neighborhood}\n`;
-            if (locLink) msg += `• *الموقع / اللوكيشن:* ${locLink}\n`;
-            msg += `\nهل التغطية متوفرة؟`;
-
-            window.open(`https://wa.me/966530395663?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
         }
 
         function updateWizardProgress() {
@@ -1253,6 +1295,7 @@
                 return;
             }
 
+            markCustomerRegistered();
             gtag_report_conversion('Wizard_Order_WA');
             const customerType = document.querySelector('input[name="customer_type"]:checked').value;
             const idNumber = document.getElementById('customer-id-number').value.trim();
@@ -1266,7 +1309,7 @@
             const feedbackBox = document.getElementById('wizard-feedback');
             const feedbackText = document.getElementById('wizard-feedback-text');
             feedbackBox.classList.remove('hidden');
-            feedbackText.textContent = `ممتاز يا ${name}! جاري تحويلك إلى واتساب فايبر لتأكيد التغطية في (${city} - ${neighborhood})...`;
+            feedbackText.textContent = `ممتاز يا ${name}! جاري تحويلك إلى واتساب فايبر لإرسال كافة البيانات مرة واحدة...`;
 
             let whatsappMessage = 
 `السلام عليكم فريق *فايبر*،
