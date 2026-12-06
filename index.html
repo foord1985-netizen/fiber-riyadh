@@ -465,7 +465,7 @@
                         فحص تغطية 5G وحجز الباقة
                     </span>
                     <h2 class="text-3xl sm:text-4xl font-black text-slate-900">تأكد من تغطية حيّك واحجز باقتك في 3 خطوات</h2>
-                    <p class="text-slate-600 max-w-xl mx-auto">أدخل بياناتك وتحقق من رقم الهوية أو الإقامة وحدد موقعك ليتم إرسال كافة البيانات مرة واحدة عبر الواتساب.</p>
+                    <p class="text-slate-600 max-w-xl mx-auto">أدخل بياناتك وتحقق من رقم الهوية أو الإقامة وحدد موقعك ليتم إرسالها مرة واحدة عبر الواتساب.</p>
                 </div>
 
                 <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-10">
@@ -561,7 +561,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <label for="location-link-input" class="text-sm font-extrabold text-emeraldDeep flex items-center gap-1.5">
                                     <i class="fa-solid fa-map-location-dot text-salamGreen"></i>
-                                    <span>الموقع / اللوكيشن (يُرفق تلقائياً مع كافة بياناتك عند الإرسال):</span>
+                                    <span>الموقع / اللوكيشن:</span>
                                 </label>
                                 <button type="button" onclick="captureCurrentLocation()" class="px-3.5 py-2 rounded-xl bg-emeraldDeep hover:bg-emerald-900 text-white text-xs font-extrabold flex items-center gap-1.5 shadow transition-all">
                                     <i class="fa-solid fa-crosshairs text-salamBright"></i>
@@ -569,7 +569,7 @@
                                 </button>
                             </div>
                             <input id="location-link-input" type="text" placeholder="اضغط (تحديد موقعي الحالي) أو الصق رابط موقعك من خرائط جوجل هنا" oninput="updateWizardProgress()" class="w-full p-3 rounded-xl border-2 border-emerald-200 focus:border-salamGreen focus:outline-none font-bold text-slate-800 bg-white text-sm">
-                            <span id="location-status-msg" class="block text-xs font-bold text-emerald-800">سيتم إرسال الموقع مع باقي البيانات في رسالة واتساب واحدة عند الضغط على زر الإرسال بالأسفل.</span>
+                            <span id="location-status-msg" class="block text-xs font-bold text-emerald-800"></span>
                         </div>
 
                         <!-- بيانات العميل الإلزامية (الاسم + الجوال المرتبط بأبشر) -->
@@ -601,7 +601,7 @@
 
                         <button type="submit" class="w-full btn-shine py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-base sm:text-lg shadow-xl shadow-green-500/25 flex items-center justify-center gap-3 transition-all transform hover:-translate-y-0.5">
                             <i class="fa-brands fa-whatsapp text-2xl"></i>
-                            <span>إرسال كافة البيانات وحجز الباقة عبر واتساب</span>
+                            <span>إرسال وحجز الباقة عبر واتساب</span>
                         </button>
                         <p class="text-center text-xs text-slate-500 font-semibold">
                             199 الدفع الاولي تسترد بعد الشهر الثالث • مدة الالتزام 24 شهر • الراوتر والجهاز الخارجي مجاناً
@@ -712,7 +712,7 @@
 
                     <div class="hero-gradient rounded-3xl p-6 sm:p-8 text-white text-center space-y-4 shadow-xl">
                         <h3 class="text-2xl sm:text-3xl font-black">جاهز لفحص التغطية والطلب اليوم؟</h3>
-                        <p class="text-emerald-100 max-w-xl mx-auto">أدخل بياناتك وموقعك الآن ليتم إرسال كافة البيانات مرة واحدة على الواتساب. 199 الدفع الاولي تسترد بعد الشهر الثالث • مدة الالتزام 24 شهر • الراوتر والجهاز الخارجي مجاناً.</p>
+                        <p class="text-emerald-100 max-w-xl mx-auto">أدخل بياناتك وموقعك الآن ليتم إرسالها مرة واحدة على الواتساب. 199 الدفع الاولي تسترد بعد الشهر الثالث • مدة الالتزام 24 شهر • الراوتر والجهاز الخارجي مجاناً.</p>
                         <div class="pt-2">
                             <a href="https://wa.me/966530395663?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%81%D8%A7%D9%8A%D8%A8%D8%B1%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%81%D8%AD%D8%B5%20%D8%A7%D9%84%D8%AA%D8%BA%D8%B7%D9%8A%D8%A9%20%D9%88%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B3%D9%84%D8%A7%D9%85%205G%20(199%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D8%AA%D8%B3%D8%AA%D8%B1%D8%AF%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D9%88%D9%85%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%2024%20%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D9%88%D8%AA%D8%B1%20%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B)" target="_blank" rel="noopener" onclick="markCustomerRegistered(); gtag_report_conversion('Article_WA')" class="btn-shine inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-lg shadow-lg transition-all">
                                 <i class="fa-brands fa-whatsapp text-2xl"></i>
@@ -1243,7 +1243,7 @@
                     const lat = pos.coords.latitude.toFixed(6);
                     const lng = pos.coords.longitude.toFixed(6);
                     locInput.value = `https://maps.google.com/?q=${lat},${lng}`;
-                    statusEl.textContent = 'تم التقاط موقعك بنجاح! سيُرسل مع باقي البيانات في رسالة واحدة عند الضغط على زر الإرسال بالأسفل.';
+                    statusEl.textContent = 'تم التقاط موقعك بنجاح.';
                     updateWizardProgress();
                 },
                 () => {
@@ -1309,7 +1309,7 @@
             const feedbackBox = document.getElementById('wizard-feedback');
             const feedbackText = document.getElementById('wizard-feedback-text');
             feedbackBox.classList.remove('hidden');
-            feedbackText.textContent = `ممتاز يا ${name}! جاري تحويلك إلى واتساب فايبر لإرسال كافة البيانات مرة واحدة...`;
+            feedbackText.textContent = `ممتاز يا ${name}! جاري تحويلك إلى واتساب فايبر...`;
 
             let whatsappMessage = 
 `السلام عليكم فريق *فايبر*،
